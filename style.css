@@ -1,0 +1,268 @@
+
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+    height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    background-color: #ff9e9e;  
+    transition: 100ms ease-in-out;
+
+    position: relative;
+}
+
+.alert-message{
+  color: white;
+  transition: 100ms ease-in-out;
+
+  position: absolute;
+  top: 20%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+}
+
+.btn {
+  position: relative;
+  transition: 100ms ease-in-out;
+
+  width: 300px;
+  height: 300px;
+
+  border-radius: 50%;
+  border: none;
+
+  --main-color: #fa5252;
+  --pulse-color: #ff8787;
+
+  background-color: var(--main-color);
+  color: white;
+  font-weight: bolder;
+  font-size: 16px;
+
+  cursor: pointer;
+  z-index: 1;
+}
+
+.btn::before {
+  content: "";
+  transition: 100ms ease-in-out;
+
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  width: 300px;
+  height: 300px;
+
+  background: var(--pulse-color);
+
+  border-radius: 50%;
+  
+  transform: translate(-50%, -50%);
+  z-index: -1;
+  animation: pulse 1.5s infinite;
+}
+
+
+@keyframes pulse {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.7;
+  }
+  70% {
+    transform: translate(-50%, -50%) scale(1.6);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0;
+  }
+}
+
+.title{
+  position: absolute;
+  top: 5%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  color: white;
+}
+
+.subtitle{
+  display: none;
+
+  position: absolute;
+  top: 8%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  color: #333;
+}
+
+.log-container {
+  position: absolute;
+  top: 50%;
+  left: 20px;
+  transform: translateY(-50%);
+
+  height: 70vh;
+  width: 260px;
+
+  background: rgba(0, 0, 0, 0.199);
+  backdrop-filter: blur(10px);
+
+  border-radius: 16px;
+  padding: 16px;
+
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.log-container h2 {
+  color: white;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.log-list {
+  list-style: none;
+  height: calc(100% - 40px);
+  overflow-y: auto;
+  padding-right: 5px;
+}
+
+.log-list li {
+  background: rgba(167, 167, 167, 0.15);
+  color: white;
+
+  padding: 10px;
+  margin-bottom: 8px;
+
+  border-radius: 10px;
+
+  font-size: 14px;
+
+  transition: 0.2s;
+}
+
+.log-list li:hover {
+  background: rgba(151, 151, 151, 0.25);
+  transform: translateX(4px);
+}
+
+.log-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.log-list::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.4);
+  border-radius: 10px;
+}
+
+.download-btn {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  background-color: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.download-btn:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.reset-btn {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  background-color: rgba(255, 0, 0, 0.2);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.reset-btn:hover {
+  background-color: rgba(255, 0, 0, 0.3);
+  transform: translateY(-2px);
+}
+
+
+
+
+@media (max-width: 768px) {
+
+  body {
+    height: auto;             
+    min-height: 100vh;
+
+    justify-content: flex-start; 
+    padding-top: 60px;
+    padding-bottom: 40px;
+  }
+
+  .btn {
+    margin: 80px auto 40px auto;
+    width: 200px;
+    height: 200px;
+  }
+
+  .btn::before {
+    width: 200px;
+    height: 200px;
+  }
+
+  .title {
+    position: static;
+    transform: none;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+  .subtitle {
+    position: static;
+    transform: none;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .alert-message {
+    position: static;
+    transform: none;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .log-container {
+    position: static; 
+    transform: none;
+
+    width: 100%;
+    height: auto;
+
+    margin-top: 40px;
+  }
+
+  .log-list {
+    max-height: 200px;  
+    overflow-y: auto;
+  }
+}

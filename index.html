@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>RCP</title>
+</head>
+<body>
+    <h1 class="title">RESSUSSITAÇÃO CARDIOPULMONAR</h1>
+    <span class="subtitle">Clique novamente para cancelar</span>
+
+    <h2 class="alert-message"></h2>
+    <button class="btn">
+        <span class="btn-title">Iniciar RCP</span>
+        <span class="btn-alert"></span>
+        <div class="timer" style="display: none;">
+            <span class="minutes">00</span>:<span class="seconds">00</span>:<span class="milliseconds">000</span>
+        </div>
+    </button>
+
+    <div class="log-container">
+        <h2>Log</h2>
+        <button class="download-btn">Download Log</button>
+        <button class="reset-btn">Reiniciar Log</button>
+        <ul class="log-list">
+        </ul>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
